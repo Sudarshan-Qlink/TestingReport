@@ -9,4 +9,10 @@ var reports = new[]
 };
 
 var summaryBuilder = new ReportSummaryBuilder();
+var deliveryService = new ReportDeliveryService();
+var subscribers = deliveryService.LoadSubscribers("data/subscribers.txt");
+
 Console.WriteLine(summaryBuilder.BuildDailyDigest(reports));
+Console.WriteLine();
+Console.WriteLine($"Delivery endpoint: {deliveryService.GetDeliveryEndpoint()}");
+Console.WriteLine($"Subscribers loaded: {subscribers.Count}");
